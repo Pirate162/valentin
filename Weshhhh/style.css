@@ -1,0 +1,839 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: #3d2c2e;
+    background: linear-gradient(160deg, #fff0f5 0%, #ffe4ec 30%, #ffd6e0 60%, #ffcce0 100%);
+    background-size: 400% 400%;
+    animation: gradient-shift 12s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+@keyframes gradient-shift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Cœurs flottants en arrière-plan */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart-float {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.35;
+    animation: float-heart 8s ease-in-out infinite;
+}
+
+.heart-float:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 10s;
+}
+
+.heart-float:nth-child(2) {
+    left: 25%;
+    animation-delay: 1s;
+    animation-duration: 12s;
+}
+
+.heart-float:nth-child(3) {
+    left: 40%;
+    animation-delay: 2s;
+    animation-duration: 9s;
+}
+
+.heart-float:nth-child(4) {
+    left: 55%;
+    animation-delay: 0.5s;
+    animation-duration: 11s;
+}
+
+.heart-float:nth-child(5) {
+    left: 70%;
+    animation-delay: 2.5s;
+    animation-duration: 10s;
+}
+
+.heart-float:nth-child(6) {
+    left: 85%;
+    animation-delay: 1.5s;
+    animation-duration: 13s;
+}
+
+.heart-float:nth-child(7) {
+    left: 15%;
+    top: 40%;
+    animation-delay: 3s;
+    font-size: 1.2rem;
+}
+
+.heart-float:nth-child(8) {
+    left: 80%;
+    top: 60%;
+    animation-delay: 4s;
+    font-size: 1.8rem;
+}
+
+.heart-float:nth-child(9) {
+    left: 50%;
+    top: 20%;
+    animation-delay: 1s;
+}
+
+.heart-float:nth-child(4),
+.heart-float:nth-child(7) {
+    animation: float-heart 9s ease-in-out infinite;
+    opacity: 0.45;
+}
+
+@keyframes float-heart {
+
+    0%,
+    100% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.35;
+    }
+
+    90% {
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float-heart-sway {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(15px, -10px) scale(1.1);
+    }
+
+    50% {
+        transform: translate(-10px, -25px) scale(0.95);
+    }
+
+    75% {
+        transform: translate(20px, -15px) scale(1.05);
+    }
+}
+
+@keyframes float-heart-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.35;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 0.5;
+    }
+}
+
+@keyframes pulse-heart {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    14% {
+        transform: scale(1.15);
+    }
+
+    28% {
+        transform: scale(1);
+    }
+
+    42% {
+        transform: scale(1.12);
+    }
+
+    70% {
+        transform: scale(1);
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 4px 35px rgba(233, 30, 99, 0.5);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes bounce-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    60% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float-soft {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Contenu au-dessus des cœurs */
+body>*:not(.hearts-bg) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Saint-Valentin */
+header {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 50%, #ad1457 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+header p {
+    opacity: 0.95;
+    font-size: 1.05rem;
+    animation: float-soft 3s ease-in-out infinite;
+}
+
+/* Nav entre les pages */
+.nav-pages {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    flex-wrap: wrap;
+}
+
+.nav-pages a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(255, 255, 255, 0.9);
+    color: #c2185b;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 2px 12px rgba(201, 24, 91, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-pages a:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(201, 24, 91, 0.35);
+}
+
+.nav-pages a:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* Main contenu */
+main {
+    max-width: 640px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(233, 30, 99, 0.15);
+    animation: fade-in-up 0.6s ease-out;
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+main.page-texte {
+    max-width: 900px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+main:hover {
+    box-shadow: 0 12px 40px rgba(233, 30, 99, 0.2);
+}
+
+main h2 {
+    margin-bottom: 1rem;
+    color: #ad1457;
+    font-size: 1.4rem;
+}
+
+main h2 .nom {
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Page texte pour Aicha */
+.page-texte .lettre-et-image {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.page-texte .lettre {
+    flex: 1 1 280px;
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: #3d3234;
+    font-weight: 400;
+}
+
+/* Bloc lettre (gauche) : photo en fond */
+.page-texte .lettre--fond-portrait {
+    position: relative;
+    min-height: 280px;
+    padding: 1.5rem;
+    border-radius: 16px;
+    overflow: hidden;
+    background-image: url("WhatsApp%20Image%202026-02-02%20at%2000.07.04.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 8px 24px rgba(233, 30, 99, 0.2);
+}
+
+.page-texte .lettre--fond-portrait p,
+.page-texte .lettre--fond-portrait .signature {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.page-texte .lettre-illustration {
+    flex: 0 1 320px;
+    text-align: center;
+}
+
+/* Portrait en arrière-plan, message par-dessus */
+.page-texte .lettre-illustration--portrait {
+    position: relative;
+    min-height: 320px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-image: url("WhatsApp%20Image%202026-02-02%20at%2000.07.04.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 8px 24px rgba(233, 30, 99, 0.2);
+    transition: box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-texte .lettre-illustration--portrait:hover {
+    box-shadow: 0 12px 32px rgba(233, 30, 99, 0.25);
+}
+
+.page-texte .lettre-illustration-message {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.page-texte .lettre-illustration-message .poeme {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    opacity: 0.95;
+}
+
+.page-texte .lettre-illustration-message .je-taime {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffebee;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.02em;
+}
+
+.page-texte .lettre-illustration img {
+    max-width: 100%;
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(233, 30, 99, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.page-texte .lettre-illustration img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 32px rgba(233, 30, 99, 0.25);
+}
+
+.page-texte .lettre p {
+    animation: fade-in-up 0.6s ease-out backwards;
+}
+
+.page-texte .lettre p:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+.page-texte .lettre p:nth-child(2) {
+    animation-delay: 0.45s;
+}
+
+.page-texte .lettre p:nth-child(3) {
+    animation-delay: 0.65s;
+}
+
+.page-texte .lettre p:nth-child(4) {
+    animation-delay: 0.85s;
+}
+
+.page-texte .lettre p:nth-child(5) {
+    animation-delay: 1.05s;
+}
+
+.page-texte .lettre p:nth-child(6) {
+    animation-delay: 1.25s;
+}
+
+.page-texte .lettre .nom {
+    color: #c2185b;
+    font-weight: 600;
+}
+
+.page-texte .signature {
+    margin-top: 1.75rem;
+    text-align: right;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #ad1457;
+}
+
+.page-texte .signature .dedicace {
+    font-style: normal;
+    font-weight: 600;
+    color: #c2185b;
+    letter-spacing: 0.04em;
+}
+
+/* Page collage photos */
+.page-photos {
+    max-width: 900px;
+}
+
+.collage-intro {
+    margin-bottom: 1rem;
+    color: #6d4c5a;
+}
+
+.collage {
+    position: relative;
+    min-height: 520px;
+    margin-top: 1.5rem;
+    padding: 1rem 0;
+}
+
+.collage .collage-item {
+    position: absolute;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffe4ec, #ffd6e0);
+    box-shadow: 0 6px 20px rgba(233, 30, 99, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounce-in 0.6s ease-out backwards;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, z-index 0s;
+}
+
+.collage .collage-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 32px rgba(233, 30, 99, 0.35);
+    z-index: 10;
+}
+
+/* Tailles et positions du collage – chaque photo a sa place */
+.collage .collage-item:nth-child(1) {
+    left: 0;
+    top: 0;
+    width: 42%;
+    aspect-ratio: 1;
+    transform: rotate(-4deg);
+    animation-delay: 0.1s;
+}
+
+.collage .collage-item:nth-child(2) {
+    left: 38%;
+    top: 8%;
+    width: 38%;
+    aspect-ratio: 1;
+    transform: rotate(3deg);
+    animation-delay: 0.2s;
+}
+
+.collage .collage-item:nth-child(3) {
+    left: 58%;
+    top: 0;
+    width: 36%;
+    aspect-ratio: 0.85;
+    transform: rotate(-2deg);
+    animation-delay: 0.3s;
+}
+
+.collage .collage-item:nth-child(4) {
+    left: 5%;
+    top: 42%;
+    width: 40%;
+    aspect-ratio: 1.1;
+    transform: rotate(2deg);
+    animation-delay: 0.4s;
+}
+
+.collage .collage-item:nth-child(5) {
+    left: 42%;
+    top: 48%;
+    width: 44%;
+    aspect-ratio: 1;
+    transform: rotate(-3deg);
+    animation-delay: 0.5s;
+}
+
+.collage .collage-item:nth-child(6) {
+    left: 62%;
+    top: 55%;
+    width: 34%;
+    aspect-ratio: 1;
+    transform: rotate(4deg);
+    animation-delay: 0.6s;
+}
+
+.collage .collage-item:hover {
+    transform: scale(1.05) rotate(0deg);
+}
+
+.collage .collage-item:nth-child(1):hover {
+    transform: scale(1.05) rotate(-4deg);
+}
+
+.collage .collage-item:nth-child(2):hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+.collage .collage-item:nth-child(3):hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.collage .collage-item:nth-child(4):hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.collage .collage-item:nth-child(5):hover {
+    transform: scale(1.05) rotate(-3deg);
+}
+
+.collage .collage-item:nth-child(6):hover {
+    transform: scale(1.05) rotate(4deg);
+}
+
+.collage .collage-item img,
+.collage .collage-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.collage .collage-item:hover img {
+    transform: scale(1.06);
+}
+
+.collage .collage-item.placeholder {
+    color: #c2185b;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    opacity: 0.6;
+    animation: bounce-in 0.6s ease-out backwards, float-heart-pulse 3s ease-in-out infinite 1s;
+}
+
+@media (max-width: 600px) {
+    .collage {
+        min-height: 720px;
+    }
+
+    .collage .collage-item:nth-child(1) {
+        left: 2%;
+        top: 0;
+        width: 50%;
+    }
+
+    .collage .collage-item:nth-child(2) {
+        left: 35%;
+        top: 15%;
+        width: 55%;
+    }
+
+    .collage .collage-item:nth-child(3) {
+        left: 5%;
+        top: 32%;
+        width: 52%;
+    }
+
+    .collage .collage-item:nth-child(4) {
+        left: 38%;
+        top: 48%;
+        width: 55%;
+    }
+
+    .collage .collage-item:nth-child(5) {
+        left: 2%;
+        top: 62%;
+        width: 50%;
+    }
+
+    .collage .collage-item:nth-child(6) {
+        left: 35%;
+        top: 78%;
+        width: 55%;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: #ad1457;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    animation: fade-in 0.8s ease-out 0.5s backwards;
+}
+
+/* Page d'accès Saint-Valentin */
+body.page-acces {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.acces-box {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(233, 30, 99, 0.2);
+    animation: fade-in-up 0.5s ease-out;
+}
+
+.acces-box h1 {
+    margin-bottom: 0.5rem;
+    color: #c2185b;
+    font-size: 1.5rem;
+}
+
+.acces-intro {
+    margin-bottom: 1.5rem;
+    color: #6d4c5a;
+}
+
+#form-acces input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #ffcce0;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    background: #fffbfc;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+#form-acces input:focus {
+    outline: none;
+    border-color: #e91e63;
+    box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.2);
+}
+
+#form-acces input::placeholder {
+    transition: opacity 0.3s ease;
+}
+
+#form-acces input:focus::placeholder {
+    opacity: 0.6;
+}
+
+#form-acces button {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(233, 30, 99, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#form-acces button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(233, 30, 99, 0.5);
+}
+
+#form-acces button:active {
+    transform: translateY(-1px) scale(1);
+}
+
+.acces-box.shake {
+    animation: shake 0.5s ease;
+}
+
+.message-erreur {
+    margin-top: 1rem;
+    color: #c2185b;
+    font-size: 0.95rem;
+    animation: fade-in 0.3s ease, bounce-in 0.4s ease;
+}
+
+.indice {
+    margin-top: 0.75rem;
+    color: #6d4c5a;
+    font-size: 0.9rem;
+    animation: fade-in 0.4s ease 0.15s backwards;
+}
+
+.indice {
+    margin-top: 0.75rem;
+    color: #6d4c5a;
+    font-size: 0.9rem;
+}
+
+.indice span[lang="ar"] {
+    font-weight: 600;
+    color: #ad1457;
+}

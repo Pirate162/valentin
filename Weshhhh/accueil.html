@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour toi ♥</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-lettre">
+    <div class="hearts-bg" aria-hidden="true">
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+    </div>
+    <script>
+        if (!sessionStorage.getItem('acces_ok')) {
+            window.location.replace('index.html');
+        }
+    </script>
+    <header>
+        <h1>Joyeuse Saint-Valentin ♥</h1>
+        <p>Un petit coin rien que pour toi</p>
+    </header>
+    <nav class="nav-pages">
+        <a href="accueil.html">♥ Lettre</a>
+        <a href="photos.html">♥ Photos</a>
+    </nav>
+
+    <main class="page-texte">
+        <section>
+            <h2>Pour mon amoureuse</h2>
+            <div class="lettre-et-image">
+                <div class="lettre lettre--fond-portrait">
+                    <p>
+                        Ma vie, ce site c’est pour toi. Pour te dire que tu comptes, que tu fais briller les jours un
+                        peu
+                        gris et que je pense à toi plus souvent que tu ne crois.
+                    </p>
+                    <p>
+                        Merci d’être là, d’être toi. Joyeuse Saint-Valentin, avec tout mon cœur ♥
+                    </p>
+                    <p class="signature">— Avec amour, <span class="dedicace">Ton amoureux</span></p>
+                </div>
+                <div class="lettre-illustration lettre-illustration--portrait"
+                    style="background-image: url('aicha_plage.jpg'); background-size: cover; background-position: center;">
+                    <div class="lettre-illustration-message">
+                        <p class="poeme">Je fais le mec froid, indifférent…<br>Mais toi, t’as brisé mes murs.<br>Je
+                            t’aime, et ça, c’est pas du cinéma.</p>
+                        <p class="je-taime">Bisous ♥</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>♥ Je t'aime mon amoureuse</p>
+    </footer>
+</body>
+
+</html>

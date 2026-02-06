@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accès</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-acces">
+    <div class="hearts-bg" aria-hidden="true">
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+        <span class="heart-float">♥</span>
+    </div>
+    <main class="acces-box">
+        <h1>Entre ton p'tit surnom</h1>
+        <p class="acces-intro">pour découvrir ce qui t'attend</p>
+        <form id="form-acces" autocomplete="off">
+            <input type="text" id="nom" name="nom" placeholder="Ton p'tit surnom" required autofocus>
+            <button type="submit">Entrer</button>
+        </form>
+        <p id="message-erreur" class="message-erreur" aria-live="polite"></p>
+        <p id="indice" class="indice" aria-live="polite"></p>
+    </main>
+    <script>
+        (function () {
+            var form = document.getElementById('form-acces');
+            var input = document.getElementById('nom');
+            var erreur = document.getElementById('message-erreur');
+            var indice = document.getElementById('indice');
+            var nomAttendu = 'hayati';
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var valeur = (input.value || '').trim();
+                erreur.textContent = '';
+                indice.textContent = '';
+
+                if (valeur.toLowerCase() === nomAttendu.toLowerCase()) {
+                    sessionStorage.setItem('acces_ok', '1');
+                    window.location.href = 'accueil.html';
+                } else {
+                    var box = document.querySelector('.acces-box');
+                    box.classList.remove('shake');
+                    void box.offsetWidth;
+                    box.classList.add('shake');
+                    setTimeout(function () { box.classList.remove('shake'); }, 500);
+                    erreur.textContent = "hahaha c'est pas le bon surnom";
+                    indice.innerHTML = 'Indice : <span lang="ar" dir="rtl">بالعربية</span>';
+                    input.focus();
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
